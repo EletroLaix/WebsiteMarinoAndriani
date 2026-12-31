@@ -80,7 +80,7 @@ Nothing else names treks. The hero counts, total distance, total elevation gain,
 
 - Components, views, and `Source/styles.css`, including `ElevationChart`, `TrackMap`, `TrekkingView`, and `PassionsView`.
 - `vite.config.ts`, `Source/Application/Gpx.ts`, and `Source/Application/TrekProfiles.ts`.
-- Existing GPX files, existing trek ids, `package.json` version, and the generated `docs` folder.
+- Existing GPX files, existing trek ids, and the `package.json` version.
 
 If the new trek seems to need a layout change, for example a label that does not fit, stop and ask the user instead of adapting the code.
 

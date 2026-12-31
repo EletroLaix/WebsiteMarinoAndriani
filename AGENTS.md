@@ -3,13 +3,13 @@
 ## Branch workflow
 
 - Use `Develop` for development.
-- Use `Deploy` as the default branch for releases to GitHub Pages, which publishes its `/docs` directory.
+- Use `Deploy` as the default branch for releases. Every push to it runs `.github/workflows/Publish.yml`, which builds the static site and publishes it to GitHub Pages.
 - Merge `Develop` into `Deploy` and create a version tag only when the user explicitly requests a release.
-- Keep one merge commit per release on the first-parent history of `Deploy`: use `git merge --no-ff --no-commit Develop`, generate the static site with `bun run build:pages`, replace `docs` with `Output/Static/client`, include `CNAME` and `.nojekyll`, and stage it with `git add -f docs` before committing the merge. Do not add a separate build commit on `Deploy`.
+- Keep one merge commit per release on the first-parent history of `Deploy`: check that `bun run build:pages` succeeds on `Develop`, then use `git merge --no-ff --no-commit Develop` and commit the merge. Never commit the generated site: if `Deploy` still has a `docs` directory from releases up to 1.7.0, remove it with `git rm -r docs` in the same merge commit.
+- Before pushing a release, make sure that the source in the GitHub Pages settings is GitHub Actions; the workflow cannot publish otherwise. After the push, check that the workflow succeeded: when it fails, the previous version stays online.
 - Create an annotated tag matching the requested version on that release merge commit; the initial release is `1.0.0`.
 - Before merging a release, set `version` in `package.json` on `Develop` to the requested version; the site shows it in the footer and the loader.
-- Keep application source changes on `Develop`; do not edit generated files in `docs` manually.
-- Generated `docs` belongs only on `Deploy` and is ignored on `Develop`. Do not merge releases back into `Develop` during normal development.
+- Keep application source changes on `Develop`. Do not merge releases back into `Develop` during normal development.
 - Preserve published history unless the user explicitly requests otherwise. After release work, return the local checkout to `Develop`.
 - Use Bun and the committed `bun.lock` for dependency installation. Validate both server and static builds when changing build configuration.
 
