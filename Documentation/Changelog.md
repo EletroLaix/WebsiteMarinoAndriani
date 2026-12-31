@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Resources
+
+- A GitHub Actions workflow now builds and publishes the website at every push to `Deploy`, so the generated `docs` folder is no longer committed.
+
 ## 1.7.0
 
 ### Features
