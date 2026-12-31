@@ -19,11 +19,12 @@ export function ContactView({ lang }: { lang: Lang }) {
 				</h1>
 				<p className="rise rise-1 mt-5 text-lg text-muted-foreground">{t.contact.note}</p>
 
-				<div className="rise rise-2 cut mt-10 max-w-xl bg-card p-6">
+				<div className="rise rise-2 cut @container mt-10 max-w-xl bg-card p-6">
 					<p className="font-mono text-xs tracking-widest text-faint">
 						{t.contact.emailLabel.toUpperCase()}
 					</p>
-					<p className="mt-2 font-display text-2xl font-semibold break-all">
+					{/* The text shrinks with the card, so the address stays on one line on phones. */}
+					<p className="mt-2 font-display text-[length:min(6.5cqi,1.5rem)] leading-8 font-semibold whitespace-nowrap">
 						{Profile.email}
 					</p>
 					<div className="mt-5 flex flex-wrap gap-3">
