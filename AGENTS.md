@@ -5,7 +5,7 @@
 - Use `Develop` for development.
 - Use `Deploy` as the default branch for releases. Every push to it runs `.github/workflows/Publish.yml`, which builds the static site and publishes it to GitHub Pages.
 - Merge `Develop` into `Deploy` and create a version tag only when the user explicitly requests a release.
-- Keep one merge commit per release on the first-parent history of `Deploy`: check that `bun run build:pages` succeeds on `Develop`, then use `git merge --no-ff --no-commit Develop` and commit the merge. Never commit the generated site: if `Deploy` still has a `docs` directory from releases up to 1.7.0, remove it with `git rm -r docs` in the same merge commit.
+- Keep one merge commit per release on the first-parent history of `Deploy`: check that `bun run build:pages` succeeds on `Develop`, then use `git merge --no-ff --no-commit Develop` and commit the merge with the message `Release: <version>`, capitalized because GitHub Actions shows it as the title of the publication. Never commit the generated site: if `Deploy` still has a `docs` directory from releases up to 1.7.0, remove it with `git rm -r docs` in the same merge commit.
 - Before pushing a release, make sure that the source in the GitHub Pages settings is GitHub Actions; the workflow cannot publish otherwise. After the push, check that the workflow succeeded: when it fails, the previous version stays online.
 - Create an annotated tag matching the requested version on that release merge commit; the initial release is `1.0.0`.
 - Before merging a release, set `version` in `package.json` on `Develop` to the requested version; the site shows it in the footer and the loader.
