@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### BugFix
+
+- The email address on the Contact page stays on one line on phones instead of breaking in the middle.
+
 ### Resources
 
 - A GitHub Actions workflow now builds and publishes the website at every push to `Deploy`, so the generated `docs` folder is no longer committed.
