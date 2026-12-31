@@ -1,1 +1,0 @@
-import{n as e}from"./Dictionary-De-Jf_PY.js";import{t}from"./QuotesView-C0IqSjLN.js";var n=e(),r=()=>(0,n.jsx)(t,{lang:`it`});export{r as component};
